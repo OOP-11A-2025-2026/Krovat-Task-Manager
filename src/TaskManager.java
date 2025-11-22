@@ -1,7 +1,24 @@
 import java.util.ArrayList;
 
 public class TaskManager {
-    ArrayList<Task> tasks;
+     ArrayList<Task> tasks;
+
+
+    public Task createTask(String title, String description) {
+        Task task = new Task(title, description);
+        tasks.add(task);
+        return task;
+    }
+
+    public Task getTaskById(int id) {
+        for (Task t : tasks) {
+            if (t.getId() == id) return t;
+        }
+        return null;
+    }
+
+
+
 
     public void update(int id, String title, String description) {
         for (Task task : tasks) {
