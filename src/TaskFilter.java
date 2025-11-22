@@ -21,7 +21,7 @@ public class TaskFilter {
 
         return tasks.stream()
                 .filter(task -> status == null || task.getStatus() == status)
-                .filter(task -> manager == null || task.getTaskManager() == manager)
+                .filter(task -> manager == null || task.getHeadOfTask()  == manager)
                 .filter(task -> {
                     if (search == null) return true;
                     return task.getTitle().toLowerCase().contains(search)

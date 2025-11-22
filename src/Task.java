@@ -8,7 +8,7 @@ public class Task {
     private String description;
     private TaskStatus status;
     private ArrayList<TaskCategory> categories = new ArrayList<>();
-    private TeamMember task_manager;
+    private TeamMember headOfTask;
 
     public Task(String title, String description) {
         this.id = nextId;
@@ -49,6 +49,8 @@ public class Task {
     public TaskStatus getStatus() {
         return status;
     }
+
+    public TeamMember getHeadOfTask() { return headOfTask; }
 
     public void changeStatus(TaskStatus newStatus) {
         // How do you validate enum
