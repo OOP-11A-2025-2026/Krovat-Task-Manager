@@ -55,34 +55,6 @@ public class Task {
         this.status = newStatus;
     }
 
-    public void update(int id, String title, String description) {
-        if(this == null) throw new TaskException("Task doesn't exist!");
-        if(this.getId() == id) {
-            if(this.title.equals(title) && this.description.equals(description))
-                return;
-            this.title = title;
-            this.description = description;
-        }
-    }
-
-    public Task delete(int id) {
-        if(this == null) throw new TaskException("Task doesn't exist!");
-        if(this.id == id) {
-            this.setTitle(null);
-            this.setDescription(null);
-        }
-        return null;
-    }
-
-    public Task delete(String title) {
-        if(this == null) throw new TaskException("Task doesn't exist!");
-        if(this.title.equals(title)) {
-            this.setTitle(null);
-            this.setDescription(null);
-        }
-        return null;
-    }
-
     public void complete() {
         this.status = TaskStatus.DONE;
     }
