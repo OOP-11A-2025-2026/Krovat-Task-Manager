@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class Task {
     private static int nextId = 1;  // static ID generator
 
@@ -5,6 +7,7 @@ public class Task {
     private String title;
     private String description;
     private TaskStatus status;
+    private ArrayList<TaskCategory> categories = new ArrayList<>();
     private TeamMember task_manager;
 
     public Task(String title, String description) {
