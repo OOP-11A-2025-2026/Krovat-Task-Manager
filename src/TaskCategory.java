@@ -1,31 +1,31 @@
 public enum TaskCategory
 {
-    None,
+    NONE,
 
-    Work,
-    Meeting,
-    Testing,
-    Research,
+    WORK,
+    MEETING,
+    TESTING,
+    RESEARCH,
 
-    School,
-    Homework,
-    Project,
-    Lecture,
-    Study,
+    SCHOOL,
+    HOMEWORK,
+    PROJECT,
+    LECTURE,
+    STUDY,
 
-    Sport,
-    Hobby,
-    Creative,
-    Extracurricular,
+    SPORT,
+    HOBBY,
+    CREATIVE,
+    EXTRACURRICULAR,
 
-    Personal,
-    Health,
-    Fitness,
-    Finance,
-    Household,
-    Errand,
-    Social,
-    Travel,
+    PERSONAL,
+    HEALTH,
+    FITNESS,
+    FINANCE,
+    HOUSEHOLD,
+    ERRAND,
+    SOCIAL,
+    TRAVEL,
 
-    Other
+    OTHER
 }
