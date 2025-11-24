@@ -4,8 +4,8 @@ public class TaskManager {
      ArrayList<Task> tasks;
 
 
-    public Task createTask(String title, String description) {
-        Task task = new Task(title, description);
+    public Task createTask(String title, String description, TeamMember headOfTask) {
+        Task task = new Task(title, description, headOfTask);
         tasks.add(task);
         return task;
     }
