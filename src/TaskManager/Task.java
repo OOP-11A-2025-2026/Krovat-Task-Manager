@@ -111,9 +111,9 @@ public class Task {
         return "Task #" + id + " [" + title + "] - " + status + " - " + headOfTask.getName();
     }
 
-    private void validateString(String message, String input) {
+    private void validateString(String field, String input) {
         if(input == null || input.isEmpty()) {
-            throw new IllegalArgumentException(message);
+            throw new IllegalArgumentException(field + " is null or empty");
         }
     }
 }

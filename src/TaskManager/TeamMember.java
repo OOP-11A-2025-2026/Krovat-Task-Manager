@@ -7,7 +7,7 @@ public class TeamMember {
     private String name;
     private String email;
 
-    TeamMember(String name, String email) {
+    public TeamMember(String name, String email) {
         this.id = nextId;
         nextId++;
 
@@ -40,9 +40,9 @@ public class TeamMember {
         this.email = email;
     }
 
-    private void validateString(String message, String input) {
+    private void validateString(String field, String input) {
         if(input == null || input.isEmpty()) {
-            throw new IllegalArgumentException(message);
+            throw new IllegalArgumentException(field + " is null or empty");
         }
     }
 }
