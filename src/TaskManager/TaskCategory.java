@@ -1,3 +1,5 @@
+package TaskManager;
+
 public enum TaskCategory
 {
     NONE,
