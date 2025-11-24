@@ -106,7 +106,7 @@ public class Task {
 
     @Override
     public String toString() {
-        return "Task #" + id + " [" + title + "] - " + status;
+        return "Task #" + id + " [" + title + "] - " + status + " - " + headOfTask.getName();
     }
 
     private void validateString(String message, String input) {

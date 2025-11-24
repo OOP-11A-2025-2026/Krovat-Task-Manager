@@ -2,15 +2,15 @@ public class TeamMember {
     private static int nextId = 1;  // static ID generator
 
     private final int id;
-    private String username;
+    private String name;
     private String email;
 
-    TeamMember(String username, String email) {
+    TeamMember(String name, String email) {
         this.id = nextId;
         nextId++;
 
-        validateString("username", username);
-        this.username = username;
+        validateString("name", name);
+        this.name = name;
 
         validateString("email", email);
         this.email = email;
@@ -20,13 +20,13 @@ public class TeamMember {
         return id;
     }
 
-    public String getUsername() {
-        return username;
+    public String getName() {
+        return name;
     }
 
-    public void setUsername(String username) {
-        validateString("username", username);
-        this.username = username;
+    public void setName(String name) {
+        validateString("name", name);
+        this.name = name;
     }
 
     public String getEmail() {
