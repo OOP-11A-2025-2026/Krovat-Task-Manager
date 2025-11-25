@@ -13,7 +13,7 @@ public class Main {
         System.out.println("\nTest 1 - Creating objects:");
 
         ArrayList<TeamMember> teamMembers = new ArrayList<TeamMember>();
-        teamMembers.add(new TeamMember("Victor", "randomemail1@gmail.com"));
+        teamMembers.add(new TeamMember("Viktor", "randomemail1@gmail.com"));
         teamMembers.add(new TeamMember("Ivaneta", "randomemail2@gmail.com"));
         teamMembers.add(new TeamMember("Ignat", "randomemail3@gmail.com"));
         teamMembers.add(new TeamMember("Samuil", "randomemai4l@gmail.com"));
@@ -47,7 +47,7 @@ public class Main {
         ArrayList<Task> tasks = new ArrayList<Task>();
         tasks.add(new Task("Fix bug", "The program doesn't work", teamMembers.get(0)));
         tasks.add(new Task("Write Main", "The program needs to be tested", teamMembers.get(1)));
-        tasks.add(new Task("CRUD operations", "Work on CRUD", teamMembers.get(2)));
+        tasks.add(new Task("CRUD operations", "Work on CRUD", teamMembers.get(2), WORK, HOMEWORK, HOBBY, HOUSEHOLD));
         tasks.add(new Task("Filter tasks", "Work on filter", teamMembers.get(3)));
 
         for (Task task : tasks) {
