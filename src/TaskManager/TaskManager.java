@@ -3,7 +3,7 @@ package TaskManager;
 import java.util.ArrayList;
 
 public class TaskManager {
-     ArrayList<Task> tasks;
+     ArrayList<Task> tasks = new ArrayList<Task>();
 
 
     public Task create(String title, String description, TeamMember headOfTask) {
@@ -12,11 +12,17 @@ public class TaskManager {
         return task;
     }
 
-    public Task read(int id) {
+    public Task create(String title, String description, TeamMember headOfTask, TaskCategory... categories) {
+        Task task = new Task(title, description, headOfTask, categories);
+        tasks.add(task);
+        return task;
+    }
+
+    public Task read(int id) throws TaskNotFound {
         for (Task t : tasks) {
             if (t.getId() == id) return t;
         }
-        return null;
+        throw new TaskNotFound("id does not match any task");
     }
 
 
