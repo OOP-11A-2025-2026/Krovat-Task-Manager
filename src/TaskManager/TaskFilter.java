@@ -8,6 +8,7 @@ public class TaskFilter {
     public static List<Task> filter(
             List<Task> tasks,
             TaskStatus status,
+            TaskCategory category,
             TeamMember manager,
             String keyword
     ) {
@@ -23,6 +24,7 @@ public class TaskFilter {
 
         return tasks.stream()
                 .filter(task -> status == null || task.getStatus() == status)
+                .filter(task -> category == null || task.getCategories().contains(category))
                 .filter(task -> manager == null || task.getHeadOfTask()  == manager)
                 .filter(task -> {
                     if (search == null) return true;
@@ -30,5 +32,10 @@ public class TaskFilter {
                             || task.getDescription().toLowerCase().contains(search);
                 })
                 .collect(Collectors.toList());
+    }
+
+    // Wrapper for TaskManager
+    public static List<Task> filter(TaskManager tasks, TaskStatus status, TaskCategory category, TeamMember manager, String keyword) {
+        return filter(tasks.getTasks(), status, category, manager, keyword);
     }
 }

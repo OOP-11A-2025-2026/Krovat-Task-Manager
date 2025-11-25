@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 public class TaskManager {
-     ArrayList<Task> tasks = new ArrayList<Task>();
+    private ArrayList<Task> tasks = new ArrayList<Task>();
 
 
     public Task create(String title, String description, TeamMember headOfTask) {
@@ -63,6 +63,11 @@ public class TaskManager {
             }
         }
         throw new TaskNotFound("title does not match any task");
+    }
+
+
+    public ArrayList<Task> getTasks() {
+        return new ArrayList<Task>(tasks);
     }
 
     private void validateString(String field, String input) {
