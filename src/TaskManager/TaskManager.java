@@ -1,6 +1,7 @@
 package TaskManager;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class TaskManager {
      ArrayList<Task> tasks = new ArrayList<Task>();
@@ -28,7 +29,7 @@ public class TaskManager {
 
 
 
-    public void update(int id, String title, String description) {
+    public void update(int id, String title, String description) throws TaskNotFound {
         validateString("title", title);
         validateString("description", description);
         for (Task task : tasks) {
@@ -39,14 +40,29 @@ public class TaskManager {
                 return;
             }
         }
+        throw new TaskNotFound("id does not match any task");
     }
 
-    public void delete(int id) {
-        tasks.removeIf(task -> task.getId() == id);
+    public void delete(int id) throws TaskNotFound {
+//        tasks.removeIf(task -> task.getId() == id);
+        for (Task task : tasks) {
+            if (task.getId() == id) {
+                tasks.remove(task);
+                return;
+            }
+        }
+        throw new TaskNotFound("id does not match any task");
     }
 
-    public void delete(String title) {
-        tasks.removeIf(task -> task.getTitle().equals(title));
+    public void delete(String title) throws TaskNotFound {
+//        tasks.removeIf(task -> task.getTitle().equals(title));
+        for (Task task : tasks) {
+            if (Objects.equals(task.getTitle(), title)) {
+                tasks.remove(task);
+                return;
+            }
+        }
+        throw new TaskNotFound("title does not match any task");
     }
 
     private void validateString(String field, String input) {
