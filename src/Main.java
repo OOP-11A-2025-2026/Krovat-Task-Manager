@@ -117,10 +117,6 @@ public class Main {
         Task result = manager.create("Build manager", "Make sure the manager works", teamMembers.getFirst());
         System.out.println(result.toString());
 
-        manager.create("Write Main", "The program needs to be tested", teamMembers.get(1), TESTING, HOMEWORK, PROJECT, SCHOOL);
-        manager.create("CRUD operations", "Work on CRUD", teamMembers.get(2), SCHOOL, HOMEWORK, CREATIVE);
-        manager.create("Filter tasks", "Work on filter", teamMembers.get(3), PERSONAL);
-
         System.out.println("\nTest 2 - Reading a task:");
 
         result = manager.read(7);
@@ -134,6 +130,36 @@ public class Main {
             System.out.println(e.getMessage());
         }
 
+        System.out.println("\nTest 4 - Updating a task:");
 
+        System.out.println("Before: " + result.toString());
+        manager.update(7, "Fix manager", "Find and fix bug in TaskManager");
+        System.out.println("After: " + result.toString());
+
+        System.out.println("\nTest 6 - Updating a task with invalid ID:");
+
+        try {
+            manager.update(50, "Fix manager", "Find and fix bug in TaskManager");
+        } catch (TaskNotFound e) {
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println("\nTest 7 - Deleting a task:");
+
+        manager.delete(7);
+        System.out.println("After deletion trying to read task 7: ");
+        try {
+            manager.read(7);
+        } catch (TaskNotFound e) {
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println("\nTest 8 - Deleting a task with invalid title:");
+
+        try {
+            manager.delete("Invalid title");
+        } catch (TaskNotFound e) {
+            System.out.println(e.getMessage());
+        }
     }
 }
