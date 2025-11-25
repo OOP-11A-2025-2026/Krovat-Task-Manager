@@ -1,6 +1,7 @@
 import TaskManager.*;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import static TaskManager.TaskCategory.*;
 
@@ -161,5 +162,25 @@ public class Main {
         } catch (TaskNotFound e) {
             System.out.println(e.getMessage());
         }
+
+        System.out.println("\nClass TaskFilter:");
+
+        System.out.println("\nTest 1 - Filtering a task list by category:");
+
+        System.out.println("Tasks with SCHOOL category:");
+        List<Task> resFilter = TaskFilter.filter(tasks, null, SCHOOL, null, null);
+        for (Task task : resFilter) {
+            System.out.println(task.toString());
+        }
+
+        System.out.println("\nTest 2 - Filtering a task list by keyword and headOfTask:");
+
+        System.out.println("Tasks with keyword \"Work\" and headOfTask Samuil category:");
+        resFilter = TaskFilter.filter(tasks, null, null, teamMembers.get(3), "Work");
+        for (Task task : resFilter) {
+            System.out.println(task.toString());
+        }
+
+        System.out.println("\n------END OF DEMONSTRATION------");
     }
 }
